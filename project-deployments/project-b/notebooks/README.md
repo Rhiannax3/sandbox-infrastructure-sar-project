@@ -7,7 +7,7 @@ Databricks **source format** notebooks (`.py` / `.sql`) for the [guided exercise
 | `00_setup_check.py` | Preflight |
 | `01_bronze_ingest.py` | 1 |
 | `02_silver_cleanse_quarantine.py` | 2 |
-| `03_gold_star_schema.sql` | 3 |
+| `03_gold_star_schema.sql` | 3 (includes guided optional CDF + MERGE walkthrough with `%python` cells) |
 | `04_platinum_business_logic.sql` | 4 |
 | `05_governance_grants.sql` | 5 |
 | `06_streaming_nrt.py` | 6 |

@@ -31,6 +31,7 @@ Corrupt file should not appear as a clean 120th+ successful parse without an exp
 
 - Nulls dropped / enums fixed in Bronze
 - No `_source_file` / `_ingested_at` / `_batch_id`
+- Using `input_file_name()` on Unity Catalog (use `F.lit(path)` or `_metadata.file_path`)
 - Claiming Auto Loader works after only re-running on unchanged `raw/` paths
 
 ## Tiered hints

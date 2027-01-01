@@ -135,9 +135,9 @@ def generate(out: Path, seed: int = 42) -> None:
             record["priority"] = record.get("priority", "medium")
             record["requester_id"] = record.pop("requestor_id")
         if i == 90:
-            record["subject_name"] = "José García".encode("latin-1").decode("latin-1")
-            # Force a name that often breaks naïve UTF-8 assumptions when re-encoded
-            record["subject_name_raw"] = "Jos\xe9 Garc\xeda"
+            record["subject_name"] = "José García"
+            # Simulate UTF-8 bytes mis-decoded as Latin-1 (mojibake) for encoding exercises
+            record["subject_name_raw"] = "José García".encode("utf-8").decode("latin-1")
 
         requests.append(record)
 
