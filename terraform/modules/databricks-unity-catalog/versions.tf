@@ -10,5 +10,9 @@ terraform {
       source  = "databricks/databricks"
       version = ">= 1.124"
     }
+    random = {
+      source  = "hashicorp/random"
+      version = ">= 3.6"
+    }
   }
 }

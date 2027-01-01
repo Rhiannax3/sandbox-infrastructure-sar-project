@@ -6,6 +6,7 @@ provider "registry.terraform.io/databricks/databricks" {
   constraints = ">= 1.124.0, ~> 1.124"
   hashes = [
     "h1:JSSbDa2ecGQqLEIhPA27cAGxSS9uQxywVFEoZ71VjVU=",
+    "h1:N7XB0MFs+Jwt4Sob4IXVWpAq5+nBlr7Nb7syaHYNbiU=",
     "zh:192d3afc537aff08439e0c350e842ef386409bda105c08599e922c9834a79e58",
     "zh:3906550da66adc334c8eca6a5c2a06590a2359fa0ca89e7db16c36fd3467ebab",
     "zh:39d7b42a78f6615e1d5dcaaf864cca859fc39bc40c2af792a6a6f9545eee99b3",
@@ -19,6 +20,7 @@ provider "registry.terraform.io/hashicorp/azurerm" {
   version     = "5.0.1"
   constraints = ">= 5.0.0, ~> 5.0"
   hashes = [
+    "h1:aKeAcquycUNwunVi03Td6Oyyxoap0jNrErDN+p47mYc=",
     "h1:ysLCaA2S05kmrRekwXLDfJMU6foRK1LJ/Xi6VJc4q+o=",
     "zh:2de9caf937237bf5ee747b803b15a08276ceb275f611f6444fca3d82fc75afec",
     "zh:3b1915d0c391a8e0bdce66bf603e30fff230f67667161de9c143ca8ce37539a1",
@@ -39,6 +41,7 @@ provider "registry.terraform.io/hashicorp/random" {
   version     = "3.9.0"
   constraints = "~> 3.6"
   hashes = [
+    "h1:OO+IuvQJSPmWdN8AyyIEvPJbLvDQpgX/zbktoa9KsJE=",
     "h1:UlBuNVuCGJ39tTv2c5gz2NRZnQbXfbIWbTzWcth5o74=",
     "zh:161ad0bd9a75768c82f53fb6e7172a9d8be2d4889b012645a34795031aaf1bf1",
     "zh:19dc9a5b17729725ccfc4f45b0500af0ee5bc6b6b160c7adb8f2bf617d2c80ea",

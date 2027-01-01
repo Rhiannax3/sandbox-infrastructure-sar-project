@@ -94,12 +94,15 @@ variable "budget_alert_email" {
 
 variable "seed_data_path" {
   type        = string
-  description = "Path to committed seed-data/out directory (relative to this module)"
-  default     = "../../../seed-data/out"
+  description = "Override path to committed seed-data/out (defaults to repo seed-data/out via path.module)"
+  default     = null
+  nullable    = true
 }
 
 locals {
-  name_prefix = "sar-${var.engineer_id}"
+  # path.module avoids fragile ../../../ counts when running from Makefile / CI.
+  seed_data_path = coalesce(var.seed_data_path, "${path.module}/../../seed-data/out")
+  name_prefix    = "sar-${var.engineer_id}"
   tags = {
     Project    = "sar-sandbox"
     ManagedBy  = "terraform"
@@ -193,13 +196,22 @@ resource "azurerm_eventgrid_event_subscription" "landing_incoming" {
 
 # Upload committed seed data into the landing container
 resource "azurerm_storage_blob" "seed" {
-  for_each = fileset(var.seed_data_path, "**/*")
+  for_each = fileset(local.seed_data_path, "**/*")
 
   name                 = "raw/${each.value}"
   storage_container_id = azurerm_storage_container.landing.id
   type                 = "Block"
-  source               = "${var.seed_data_path}/${each.value}"
-  content_md5          = filemd5("${var.seed_data_path}/${each.value}")
+  source               = "${local.seed_data_path}/${each.value}"
+  content_md5          = filemd5("${local.seed_data_path}/${each.value}")
+
+  depends_on = [azurerm_storage_container.landing]
+
+  lifecycle {
+    precondition {
+      condition     = length(fileset(local.seed_data_path, "**/*")) > 0
+      error_message = "No seed files found under ${local.seed_data_path}. Run 'make seed-data' from the repo root and ensure seed-data/out is committed."
+    }
+  }
 }
 
 module "workspace" {
@@ -274,6 +286,11 @@ output "storage_account_name" {
 
 output "landing_container" {
   value = azurerm_storage_container.landing.name
+}
+
+output "landing_seed_blob_count" {
+  description = "Number of seed files uploaded under landing/raw/ (expect 6)"
+  value       = length(azurerm_storage_blob.seed)
 }
 
 output "databricks_workspace_url" {
