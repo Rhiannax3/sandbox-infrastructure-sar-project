@@ -17,7 +17,7 @@ SHELL := /bin/bash
 .PHONY: help bootstrap-aws bootstrap-azure \
 	init-a plan-a apply-a destroy-a \
 	init-b-shared apply-b-shared b-shared-env b-shared-env-fish \
-	init-b plan-b apply-b destroy-b b-notebooks \
+	init-b plan-b apply-b destroy-b seed-landing-b b-notebooks \
 	fmt validate seed-data stage-app lint
 
 TF_B_ENGINEER_TFVARS := $(TF_B)/terraform.tfvars
@@ -44,6 +44,7 @@ help:
 	@echo "  make b-shared-env-fish     Print set -x METASTORE_ID=... (fish)"
 	@echo "  make plan-b ENGINEER=alex"
 	@echo "  make apply-b ENGINEER=alex"
+	@echo "  make seed-landing-b ENGINEER=alex   Upload seed-data/out to landing/raw/ (CLI fallback)"
 	@echo "  make b-notebooks ENGINEER=alex   Import starter notebooks to /Shared/sar-<id>/notebooks"
 	@echo ""
 	@echo "Utilities:"
@@ -210,6 +211,9 @@ destroy-b: init-b
 		-var="access_connector_id=$(ACCESS_CONNECTOR_ID)" \
 		-var="access_connector_principal_id=$(ACCESS_CONNECTOR_PRINCIPAL_ID)" \
 		| tee $(CURDIR)/$(RECORDS)/project-b-$(ENGINEER).destroy.log
+
+seed-landing-b: init-b
+	bash scripts/project-b-upload-seed.sh $(ENGINEER)
 
 # ---------------------------------------------------------------------------
 # Utilities

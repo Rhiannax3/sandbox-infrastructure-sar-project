@@ -47,10 +47,20 @@ resource "azurerm_databricks_access_connector" "this" {
 }
 
 # Optional metastore-level storage (recommended for managed tables)
+resource "random_string" "metastore_sa_suffix" {
+  count = var.create_metastore ? 1 : 0
+
+  length  = 4
+  lower   = true
+  upper   = false
+  numeric = true
+  special = false
+}
+
 resource "azurerm_storage_account" "metastore" {
   count = var.create_metastore ? 1 : 0
 
-  name                     = substr(replace("st${var.name_prefix}uc", "-", ""), 0, 24)
+  name                     = substr(replace("st${var.name_prefix}uc${random_string.metastore_sa_suffix[0].result}", "-", ""), 0, 24)
   resource_group_name      = var.resource_group_name
   location                 = var.location
   account_tier             = "Standard"

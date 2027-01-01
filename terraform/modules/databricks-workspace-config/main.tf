@@ -257,9 +257,9 @@ resource "databricks_permission_assignment" "report_authors" {
 }
 
 resource "databricks_entitlements" "data_engineers" {
-  group_id                   = databricks_group.data_engineers.id
-  workspace_access           = true
-  databricks_sql_access      = true
+  group_id              = databricks_group.data_engineers.id
+  workspace_access      = true
+  databricks_sql_access = true
   # Unrestricted cluster create bypasses the cost-capped policy — keep false.
   allow_cluster_create       = false
   allow_instance_pool_create = false

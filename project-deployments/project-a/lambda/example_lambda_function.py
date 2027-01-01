@@ -12,14 +12,14 @@ from __future__ import annotations
 
 import json
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from logging_helpers import log_event
 from validate import ContractError, parse_body, validate_request
 
 
 def enrich_for_create(body: dict) -> dict:
-    now = datetime.now(timezone.utc).isoformat()
+    now = datetime.now(UTC).isoformat()
     return {
         **body,
         "request_id": str(uuid.uuid4()),
