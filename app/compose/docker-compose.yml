@@ -25,6 +25,7 @@ services:
       AWS_REGION: ${AWS_REGION:-eu-west-2}
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?set DJANGO_SECRET_KEY}
       DJANGO_DEBUG: ${DJANGO_DEBUG:-false}
+      DJANGO_DB_PATH: /app/data/db.sqlite3
       KEYCLOAK_BASE_URL: https://${HOSTNAME:-localhost}/auth
       OIDC_RP_CLIENT_ID: sar-portal
       OIDC_RP_CLIENT_SECRET: ${OIDC_RP_CLIENT_SECRET:?set OIDC_RP_CLIENT_SECRET}
