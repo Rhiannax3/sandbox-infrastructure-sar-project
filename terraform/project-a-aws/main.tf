@@ -28,14 +28,6 @@ terraform {
   #   encrypt      = true
   #   use_lockfile = true
   # }
-
-  backend "s3" {
-    bucket       = "sar-sandbox-tfstate-3805137978"
-    key          = "project-a-aws/terraform.tfstate"
-    region       = "eu-west-2"
-    encrypt      = true
-    use_lockfile = true
-  }
 }
 
 provider "aws" {
@@ -107,8 +99,9 @@ resource "random_password" "keycloak_admin" {
 }
 
 resource "random_password" "django_secret" {
-  length  = 50
-  special = true
+  length           = 50
+  special          = true
+  override_special = "-_!@#%^&*()=+"
 }
 
 resource "random_password" "oidc_client_secret" {

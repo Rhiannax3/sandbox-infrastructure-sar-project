@@ -77,7 +77,7 @@ output "state_bucket" {
 }
 
 output "backend_config_snippet" {
-  value = <<-EOT
+  value       = <<-EOT
     backend "s3" {
       bucket       = "${aws_s3_bucket.tfstate.bucket}"
       key          = "project-a-aws/terraform.tfstate"

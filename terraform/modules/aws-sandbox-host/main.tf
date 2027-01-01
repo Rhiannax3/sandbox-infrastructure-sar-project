@@ -193,7 +193,7 @@ locals {
     aws s3 cp "s3://${var.app_artifact_bucket}/${var.app_artifact_key}" /tmp/app.zip
     unzip -o /tmp/app.zip -d "$APP_DIR"
 
-    cat > "$APP_DIR/.env" <<EOF
+    cat > "$APP_DIR/.env" <<'EOF'
     HOSTNAME=${local.hostname}
     ENGINEER_ID=${var.engineer_id}
     AWS_REGION=${data.aws_region.current.region}

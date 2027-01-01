@@ -294,9 +294,32 @@ resource "aws_iam_policy" "junior_developer" {
         Resource = "*"
       },
       {
-        Sid      = "SsmSessionOnOwnHost"
+        Sid      = "SsmStartSessionOwnHost"
         Effect   = "Allow"
-        Action   = ["ssm:StartSession", "ssm:TerminateSession", "ssm:ResumeSession", "ssm:DescribeSessions", "ssm:GetConnectionStatus", "ssm:DescribeInstanceInformation"]
+        Action   = ["ssm:StartSession"]
+        Resource = "arn:aws:ec2:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:instance/*"
+        Condition = {
+          StringEquals = {
+            "ssm:resourceTag/Engineer" = var.engineer_id
+          }
+        }
+      },
+      {
+        Sid      = "SsmStartSessionDocument"
+        Effect   = "Allow"
+        Action   = ["ssm:StartSession"]
+        Resource = "arn:aws:ssm:${data.aws_region.current.region}::document/SSM-SessionManagerRunShell"
+      },
+      {
+        Sid      = "SsmManageSessions"
+        Effect   = "Allow"
+        Action   = ["ssm:TerminateSession", "ssm:ResumeSession"]
+        Resource = "arn:aws:ssm:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:session/*"
+      },
+      {
+        Sid      = "SsmDescribeSessionStatus"
+        Effect   = "Allow"
+        Action   = ["ssm:DescribeSessions", "ssm:GetConnectionStatus", "ssm:DescribeInstanceInformation"]
         Resource = "*"
       }
     ]

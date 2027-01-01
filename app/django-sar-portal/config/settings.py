@@ -85,10 +85,13 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
+DJANGO_DB_PATH = Path(env("DJANGO_DB_PATH") or str(BASE_DIR / "db.sqlite3"))
+DJANGO_DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "NAME": DJANGO_DB_PATH,
     }
 }
 
@@ -151,11 +154,15 @@ OIDC_STORE_ID_TOKEN = True
 ENGINEER_ID = env("ENGINEER_ID", "demo")
 AWS_REGION = env("AWS_REGION", "eu-west-2")
 
-# mock = in-memory store (day one); live = call API Gateway URL from SSM
+# mock = SQLite-backed local store (day one); live = call API Gateway URL from SSM
 SAR_API_MODE = env("SAR_API_MODE", "mock")
 SAR_API_AUTH_ENABLED = env_bool("SAR_API_AUTH_ENABLED", False)
 SAR_API_BASE_URL_OVERRIDE = env("SAR_API_BASE_URL", "")
 SSM_API_BASE_URL_PARAM = f"/sar-sandbox/{ENGINEER_ID}/api-base-url"
+SSM_CACHE_TTL_SECONDS = int(env("SSM_CACHE_TTL_SECONDS", "30") or "30")
+SAR_MOCK_DB_PATH = Path(
+    env("SAR_MOCK_DB_PATH") or str(DJANGO_DB_PATH.parent / "mock_sar_requests.sqlite3")
+)
 
 CONTRACTS_DIR = Path(
     env(
