@@ -15,8 +15,8 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import ValidationError
-from referencing import Registry, Resource
 from logging_helpers import logger
+from referencing import Registry, Resource
 
 CONTRACTS_DIR = Path(__file__).resolve().parent / "contracts"
 ENVELOPE_FILE = "sar-request-envelope.schema.json"

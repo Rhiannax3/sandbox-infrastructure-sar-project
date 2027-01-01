@@ -17,7 +17,7 @@ import json
 import logging
 import sqlite3
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -137,7 +137,7 @@ class SarApiClient:
 
     def create_request(self, payload: dict) -> dict:
         if self.mode == "mock":
-            now = datetime.now(timezone.utc).isoformat()
+            now = datetime.now(UTC).isoformat()
             record = {
                 "request_id": str(uuid.uuid4()),
                 "status": "Submitted",
@@ -154,7 +154,7 @@ class SarApiClient:
             existing = self.get_request(request_id)
             existing.update(payload)
             existing["request_id"] = request_id
-            existing["updated_at"] = datetime.now(timezone.utc).isoformat()
+            existing["updated_at"] = datetime.now(UTC).isoformat()
             return self._mock_store.put(existing)
         return self._request("PUT", f"/requests/{request_id}", json=payload)
 

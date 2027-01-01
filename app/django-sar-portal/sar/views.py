@@ -172,9 +172,7 @@ def _build_payload_from_post(request: HttpRequest, document_type: str, field_def
 
         if field["type"] == "boolean":
             doc_payload[name] = request.POST.get(name) == "on"
-        elif field.get("items") and isinstance(raw, list):
-            doc_payload[name] = raw
-        elif raw not in (None, ""):
+        elif (field.get("items") and isinstance(raw, list)) or raw not in (None, ""):
             doc_payload[name] = raw
 
     user = request.user
