@@ -18,7 +18,7 @@ Phase 1 of the [Project B exercises](./README.md). Environment facts: [engineer 
 
 **Idempotency:** Running the same load twice must not create duplicate logical rows (or you must deliberately version batches). A naive `mode("append")` against a static file will **double** your row count — that is a teaching moment, not a bug in Databricks.
 
-**Research further:** Databricks Auto Loader (`cloudFiles`), Delta Lake transaction log, and “schema evolution” vs “schema enforcement”.
+**Research further:** Databricks Auto Loader (`cloudFiles`), Delta Lake transaction log, schema evolution vs enforcement, and Unity Catalog file metadata (`_metadata.file_path` — `input_file_name()` is not supported on UC).
 
 ## Diagram — what connects
 
@@ -80,12 +80,15 @@ Pattern sketch (you complete it):
 
 ```python
 # Pseudocode — fill in paths, catalog, and write mode
+# Unity Catalog: do NOT use input_file_name() — pass source_path or use _metadata.file_path
+path = f"{LANDING}raw/sar_requests/requests_2024.json"
 df = spark.read.format("json").load(path)  # or csv / jsonl
 df = (
-    df.withColumn("_source_file", F.input_file_name())
+    df.withColumn("_source_file", F.lit(path))  # single-file batch load
       .withColumn("_ingested_at", F.current_timestamp())
       .withColumn("_batch_id", F.lit(batch_id))
 )
+# Multi-file or Auto Loader: F.col("_metadata.file_path") instead of F.lit(path)
 # TODO: write to bronze.<table> as Delta
 ```
 
