@@ -137,7 +137,7 @@ def generate(out: Path, seed: int = 42) -> None:
         if i == 90:
             record["subject_name"] = "José García"
             # Simulate UTF-8 bytes mis-decoded as Latin-1 (mojibake) for encoding exercises
-            record["subject_name_raw"] = "José García".encode("utf-8").decode("latin-1")
+            record["subject_name_raw"] = "José García".encode().decode("latin-1")
 
         requests.append(record)
 
